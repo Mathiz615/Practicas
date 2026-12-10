@@ -1,0 +1,831 @@
+/* ==========================================================================
+   PALETA 60 - 30 - 10
+   - 60% fondo: blanco (#FFFFFF y #F8FAFC suave)
+   - 30% barras, menús y títulos: azul (#1D4ED8 / #1E3A8A)
+   - 10% solo botones principales y confirmaciones: rojo (#DC2626)
+   ========================================================================== */
+:root {
+  --fondo-60: #FFFFFF;
+  --fondo-suave: #F8FAFC;
+  --azul-30: #1D4ED8;
+  --azul-oscuro: #1E3A8A;
+  --azul-claro: #EFF6FF;
+  --rojo-10: #DC2626;
+  --rojo-oscuro: #B91C1C;
+  --rojo-claro: #FEF2F2;
+  --texto-oscuro: #0F172A;
+  --texto-gris: #475569;
+  --borde: #CBD5E1;
+  --escala-mayores: 1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--fondo-60);
+  color: var(--texto-oscuro);
+  line-height: 1.45;
+  min-height: 100vh;
+}
+
+.oculto {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* Mínimo 44 px de alto en todos los botones y controles */
+button,
+input,
+select {
+  min-height: 44px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+button {
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 2px solid transparent;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   BARRA GLOBAL DE CAMBIO DE SEGMENTO (30% AZUL)
+   ========================================================================== */
+.barra-global {
+  background-color: var(--azul-oscuro);
+  color: #FFFFFF;
+  padding: 12px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.barra-global-interior {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.etiqueta-global {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.tabs-segmentos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tab-btn {
+  background-color: #FFFFFF;
+  color: var(--azul-oscuro);
+  border-color: #FFFFFF;
+}
+
+.tab-btn.activo {
+  background-color: var(--rojo-10);
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+/* ==========================================================================
+   CONTENEDOR DE PANTALLAS (60% BLANCO)
+   ========================================================================== */
+.contenedor-principal {
+  padding: 24px 16px 90px;
+  display: flex;
+  justify-content: center;
+}
+
+.pantalla {
+  display: none;
+  width: 100%;
+  justify-content: center;
+}
+
+.pantalla.activa {
+  display: flex;
+}
+
+/* Barra interna de cada pantalla en azul (30%) */
+.app-barra-azul {
+  background-color: var(--azul-30);
+  color: #FFFFFF;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.app-titulo {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.pill-azul {
+  background-color: var(--azul-oscuro);
+  color: #FFFFFF;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* Botones principales y de confirmación en ROJO (10%) */
+.btn-rojo-accion {
+  background-color: var(--rojo-10);
+  color: #FFFFFF;
+  border-color: var(--rojo-10);
+}
+
+.btn-rojo-accion:hover:not(:disabled) {
+  background-color: var(--rojo-oscuro);
+  border-color: var(--rojo-oscuro);
+}
+
+/* Botones secundarios con borde azul (30%) sobre fondo blanco (60%) */
+.btn-borde-azul {
+  background-color: #FFFFFF;
+  color: var(--azul-30);
+  border-color: var(--azul-30);
+}
+
+.btn-borde-azul:hover:not(:disabled) {
+  background-color: var(--azul-claro);
+}
+
+.btn-azul-pequeno {
+  background-color: var(--azul-30);
+  color: #FFFFFF;
+  border-color: var(--azul-30);
+}
+
+/* Caja de IA compartida */
+.caja-ia {
+  background-color: var(--fondo-60);
+  border: 2px solid var(--azul-30);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ia-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.ia-etiqueta {
+  color: var(--azul-oscuro);
+  font-size: 1rem;
+}
+
+.estado-ia {
+  background-color: var(--rojo-claro);
+  color: var(--rojo-10);
+  border: 1px solid var(--rojo-10);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.ia-texto {
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.panel-auxiliar {
+  background-color: var(--fondo-suave);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.panel-auxiliar select {
+  padding: 8px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background-color: #FFFFFF;
+}
+
+.ia-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ia-botones button {
+  flex: 1 1 auto;
+  font-size: 0.88rem;
+  padding: 8px 10px;
+}
+
+/* ==========================================================================
+   PANTALLA 1 – JÓVENES (CELULAR)
+   ========================================================================== */
+.marco-celular {
+  width: 100%;
+  max-width: 410px;
+  background-color: var(--fondo-60);
+  border: 8px solid var(--azul-oscuro);
+  border-radius: 28px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.celular-cuerpo {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.caja-buscador {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--fondo-60);
+  border: 2px solid var(--azul-30);
+  border-radius: 10px;
+  padding: 0 12px;
+}
+
+.caja-buscador input {
+  border: none;
+  outline: none;
+  width: 100%;
+  background: transparent;
+}
+
+.fila-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip-filtro {
+  background-color: #FFFFFF;
+  color: var(--azul-oscuro);
+  border: 2px solid var(--azul-30);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 0.88rem;
+}
+
+.chip-filtro.activo {
+  background-color: var(--azul-30);
+  color: #FFFFFF;
+}
+
+.lista-medicos-jovenes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tarjeta-medico {
+  background-color: var(--fondo-60);
+  border: 2px solid var(--borde);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.medico-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.medico-cabecera h3 {
+  color: var(--azul-oscuro);
+  font-size: 1.05rem;
+}
+
+.medico-esp {
+  font-size: 0.92rem;
+  margin-top: 2px;
+}
+
+.aviso-reloj-rojo {
+  background-color: var(--rojo-claro);
+  color: var(--rojo-10);
+  border: 1px solid var(--rojo-10);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.medico-meta {
+  font-size: 0.88rem;
+  color: var(--texto-gris);
+}
+
+.recordatorio-texto {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--azul-oscuro);
+}
+
+.acciones-tarjeta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.btn-guardar-joven.guardado {
+  background-color: var(--azul-30);
+  color: #FFFFFF;
+}
+
+.menu-abajo-jovenes {
+  background-color: var(--azul-30);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 6px;
+  gap: 4px;
+}
+
+.item-menu-movil {
+  background: transparent;
+  color: #FFFFFF;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 4px;
+  font-size: 0.78rem;
+}
+
+.item-menu-movil.activo,
+.item-menu-movil:hover {
+  background-color: var(--azul-oscuro);
+}
+
+/* ==========================================================================
+   PANTALLA 2 – PADRES (COMPUTADORA)
+   ========================================================================== */
+.marco-escritorio {
+  width: 100%;
+  max-width: 1140px;
+  background-color: var(--fondo-60);
+  border: 2px solid var(--azul-30);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.menu-derecha-padres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-menu-top {
+  background-color: var(--azul-oscuro);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.btn-menu-top.activo,
+.btn-menu-top:hover {
+  background-color: #FFFFFF;
+  color: var(--azul-oscuro);
+}
+
+.escritorio-cuerpo {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 2.2fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .escritorio-cuerpo {
+    grid-template-columns: 1fr;
+  }
+}
+
+.columna-principal-padres {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.titulo-seccion-azul {
+  color: var(--azul-oscuro);
+  font-size: 1.3rem;
+}
+
+.tabla-responsiva {
+  overflow-x: auto;
+}
+
+.tabla-comparar {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--fondo-60);
+  border: 2px solid var(--borde);
+}
+
+.tabla-comparar th,
+.tabla-comparar td {
+  border: 1px solid var(--borde);
+  padding: 12px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tabla-comparar th {
+  background-color: var(--azul-30);
+  color: #FFFFFF;
+}
+
+.requisito-ok {
+  color: var(--azul-oscuro);
+  font-weight: 700;
+}
+
+.aviso-rojo-texto {
+  color: var(--rojo-10);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.bloque-bloqueado-fila {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.panel-confirmacion-padre {
+  background-color: var(--rojo-claro);
+  border: 2px solid var(--rojo-10);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fila-confirmacion-padre {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.fila-confirmacion-padre select {
+  padding: 8px 12px;
+  border: 2px solid var(--azul-30);
+  border-radius: 8px;
+  background-color: #FFFFFF;
+}
+
+.panel-mi-familia {
+  background-color: var(--fondo-suave);
+  border: 2px solid var(--azul-30);
+  border-radius: 12px;
+  padding: 16px;
+  align-self: start;
+}
+
+.panel-mi-familia h2 {
+  color: var(--azul-oscuro);
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+
+.lista-familia {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item-familia {
+  background-color: #FFFFFF;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.estado-confirmada {
+  color: var(--azul-oscuro);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.estado-pendiente {
+  color: var(--rojo-10);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   PANTALLA 3 – MAYORES (CELULAR, TODO GRANDE)
+   ========================================================================== */
+.marco-mayores {
+  max-width: 440px;
+  font-size: calc(1rem * var(--escala-mayores));
+}
+
+.barra-mayores {
+  flex-wrap: wrap;
+}
+
+.controles-vision {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.btn-vision {
+  background-color: #FFFFFF;
+  color: var(--azul-oscuro);
+  border-color: #FFFFFF;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+}
+
+.btn-vision[aria-pressed="true"] {
+  background-color: var(--rojo-10);
+  color: #FFFFFF;
+}
+
+.cuerpo-mayores {
+  gap: 16px;
+}
+
+.cuerpo-mayores h2,
+.cuerpo-mayores h3,
+.cuerpo-mayores p,
+.cuerpo-mayores span,
+.cuerpo-mayores label,
+.cuerpo-mayores button,
+.cuerpo-mayores input {
+  font-size: calc(1rem * var(--escala-mayores));
+}
+
+.aviso-check-mayor {
+  background-color: var(--fondo-60);
+  border: 3px solid var(--azul-30);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.check-grande {
+  font-size: 2rem;
+}
+
+.texto-check-mayor {
+  font-weight: 700;
+  color: var(--azul-oscuro);
+}
+
+.fila-copago {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background-color: var(--fondo-suave);
+  border: 2px solid var(--borde);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.texto-copago {
+  color: var(--azul-oscuro);
+}
+
+.explicacion-copago {
+  background-color: var(--azul-claro);
+  border: 2px solid var(--azul-30);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.btn-microfono-grande {
+  width: 100%;
+  min-height: 58px;
+  font-size: 1.1rem;
+}
+
+.caja-voz-mayor {
+  background-color: var(--fondo-60);
+  border: 2px solid var(--azul-30);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.voz-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: var(--azul-oscuro);
+}
+
+.voz-pregunta {
+  font-weight: 700;
+  color: var(--azul-oscuro);
+}
+
+.fila-escribir-mayor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fila-escribir-mayor input {
+  padding: 10px 12px;
+  border: 2px solid var(--azul-30);
+  border-radius: 8px;
+}
+
+.botones-si-no {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn-si-no {
+  min-height: 52px;
+}
+
+.btn-crear-cuenta {
+  width: 100%;
+  min-height: 52px;
+}
+
+.asistente-registro {
+  background-color: var(--fondo-suave);
+  border: 2px solid var(--azul-30);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.paso-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--azul-oscuro);
+}
+
+.btn-cerrar-paso {
+  background-color: #FFFFFF;
+  color: var(--rojo-10);
+  border-color: var(--rojo-10);
+  padding: 6px 10px;
+}
+
+.paso-contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.paso-contenido input {
+  padding: 10px 12px;
+  border: 2px solid var(--azul-30);
+  border-radius: 8px;
+  background-color: #FFFFFF;
+}
+
+.btn-ancho {
+  width: 100%;
+}
+
+/* Menú con solo 3 botones grandes */
+.menu-tres-mayores {
+  background-color: var(--azul-30);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 10px;
+}
+
+.btn-grande-mayor {
+  background-color: #FFFFFF;
+  color: var(--azul-oscuro);
+  border-color: var(--azul-oscuro);
+  min-height: 62px;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.btn-grande-mayor.activo {
+  background-color: var(--rojo-10);
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+/* Alto contraste en Pantalla 3 */
+.marco-mayores.alto-contraste {
+  background-color: #000000;
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+.marco-mayores.alto-contraste .cuerpo-mayores,
+.marco-mayores.alto-contraste .aviso-check-mayor,
+.marco-mayores.alto-contraste .fila-copago,
+.marco-mayores.alto-contraste .caja-voz-mayor,
+.marco-mayores.alto-contraste .asistente-registro {
+  background-color: #000000;
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+.marco-mayores.alto-contraste .texto-check-mayor,
+.marco-mayores.alto-contraste .texto-copago,
+.marco-mayores.alto-contraste .voz-pregunta,
+.marco-mayores.alto-contraste .voz-cabecera,
+.marco-mayores.alto-contraste .paso-encabezado {
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   AVISO DE CONFIRMACIÓN FLOTANTE (ROJO 10% EN BORDE)
+   ========================================================================== */
+.aviso-confirmacion {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  max-width: 520px;
+  margin: 0 auto;
+  background-color: #FFFFFF;
+  color: var(--texto-oscuro);
+  border: 3px solid var(--rojo-10);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  z-index: 100;
+  font-weight: 700;
+}
+
+#btn-cerrar-aviso {
+  background-color: var(--rojo-10);
+  color: #FFFFFF;
+  padding: 6px 10px;
+  min-height: 38px;
+}

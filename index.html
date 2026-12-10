@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaludYa - Citas médicas y comparador</title>
+  <!-- Enlace local a styles.css -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR GLOBAL PARA CAMBIAR ENTRE LOS 3 SEGMENTOS -->
+  <header class="barra-global" role="banner">
+    <div class="barra-global-interior">
+      <span class="etiqueta-global">🩺 SaludYa · Prototipo HCI</span>
+      <nav class="tabs-segmentos" aria-label="Cambiar entre pantallas de segmentos">
+        <button type="button" class="tab-btn activo" data-pantalla="pantalla-jovenes">
+          📱 Jóvenes
+        </button>
+        <button type="button" class="tab-btn" data-pantalla="pantalla-padres">
+          💻 Padres
+        </button>
+        <button type="button" class="tab-btn" data-pantalla="pantalla-mayores">
+          👴 Mayores
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR GENERAL DE LAS 3 PANTALLAS -->
+  <main class="contenedor-principal">
+
+    <!-- =====================================================================
+         PANTALLA 1 – JÓVENES (DISEÑO DE CELULAR)
+         ===================================================================== -->
+    <section id="pantalla-jovenes" class="pantalla activa" aria-label="Pantalla para jóvenes y estudiantes">
+      <div class="marco-celular">
+
+        <!-- Barra superior con "SaludYa" -->
+        <div class="app-barra-azul">
+          <span class="app-titulo">🩺 SaludYa</span>
+          <span class="pill-azul">📍 Lima</span>
+        </div>
+
+        <div class="celular-cuerpo">
+          <!-- Buscador -->
+          <div class="caja-buscador">
+            <label for="input-buscar-jovenes" class="sr-only">Buscar especialidad o médico</label>
+            <span aria-hidden="true">🔎</span>
+            <input
+              type="search"
+              id="input-buscar-jovenes"
+              placeholder="Buscar especialidad o médico"
+              autocomplete="off"
+            />
+          </div>
+
+          <!-- Filtros: Hoy, Cerca de mí y Mi seguro -->
+          <div class="fila-filtros" role="group" aria-label="Filtros de búsqueda">
+            <button type="button" class="chip-filtro" data-filtro="hoy">📅 Hoy</button>
+            <button type="button" class="chip-filtro" data-filtro="cerca">📍 Cerca de mí</button>
+            <button type="button" class="chip-filtro" data-filtro="seguro">🛡️ Mi seguro</button>
+          </div>
+
+          <!-- Caja IA: Sugerido (IA): Dermatología -->
+          <article class="caja-ia" id="ia-jovenes" aria-live="polite">
+            <div class="ia-encabezado">
+              <strong class="ia-etiqueta" id="ia-titulo-jovenes">🤖 Sugerido (IA): Dermatología</strong>
+              <span class="estado-ia" id="ia-estado-jovenes">Activa</span>
+            </div>
+
+            <div id="ia-contenido-jovenes">
+              <p class="ia-texto" id="ia-texto-jovenes">
+                Por lo que sientes (brotes o rojez en la piel tras exámenes y sol), te sugerimos revisión de Dermatología.
+              </p>
+
+              <!-- Panel desplegable al pulsar "¿Por qué?" -->
+              <div class="panel-auxiliar oculto" id="ia-motivo-jovenes">
+                <strong>Motivo de la sugerencia:</strong> Indicaste molestias leves en la piel y horarios libres por la tarde cerca de tu centro de estudios.
+              </div>
+
+              <!-- Panel desplegable al pulsar "Cambiar" -->
+              <div class="panel-auxiliar oculto" id="ia-cambiar-jovenes">
+                <label for="select-sintoma-jovenes"><strong>¿Qué sientes hoy?</strong></label>
+                <select id="select-sintoma-jovenes">
+                  <option value="Dermatología|Por lo que sientes (brotes o rojez en la piel), te sugerimos Dermatología.">Brotes o rojez en la piel → Dermatología</option>
+                  <option value="Medicina General|Por lo que sientes (cansancio o malestar general), te sugerimos Medicina General.">Cansancio o malestar general → Medicina General</option>
+                  <option value="Odontología|Por lo que sientes (molestia dental leve), te sugerimos Odontología.">Molestia dental leve → Odontología</option>
+                </select>
+                <button type="button" class="btn-azul-pequeno" id="btn-aplicar-sintoma-jovenes">
+                  ✅ Aplicar cambio
+                </button>
+              </div>
+            </div>
+
+            <div class="ia-botones">
+              <button type="button" class="btn-borde-azul" id="btn-porque-jovenes">❓ ¿Por qué?</button>
+              <button type="button" class="btn-borde-azul" id="btn-cambiar-jovenes">🔄 Cambiar</button>
+              <button type="button" class="btn-borde-azul" id="btn-apagar-jovenes">⏹️ Apagar</button>
+            </div>
+          </article>
+
+          <!-- Tarjetas de médicos -->
+          <div class="lista-medicos-jovenes" id="lista-medicos-jovenes">
+
+            <article
+              class="tarjeta-medico"
+              data-hoy="true"
+              data-cerca="true"
+              data-seguro="true"
+              data-texto="Dra. Lucía Mendoza Dermatología Hoy 4:30 p. m. Sede Surco">
+              <div class="medico-cabecera">
+                <div>
+                  <h3>Dra. Lucía Mendoza</h3>
+                  <p class="medico-esp">Dermatología · <strong>S/ 75</strong></p>
+                </div>
+                <span class="aviso-reloj-rojo">⏰ Quedan 2 horarios</span>
+              </div>
+              <p class="medico-meta">🕒 Hoy, 4:30 p. m. · 🏥 Sede Surco (a 700 m)</p>
+              <p class="recordatorio-texto">🔔 Te recordamos 1 día antes</p>
+              <div class="acciones-tarjeta">
+                <button type="button" class="btn-borde-azul btn-guardar-joven" data-guardado="false">
+                  🔖 Guardar
+                </button>
+                <button type="button" class="btn-rojo-accion btn-reservar-joven" data-medico="Dra. Lucía Mendoza">
+                  📅 Reservar
+                </button>
+              </div>
+            </article>
+
+            <article
+              class="tarjeta-medico"
+              data-hoy="true"
+              data-cerca="false"
+              data-seguro="true"
+              data-texto="Dr. Sebastián Torres Medicina General Hoy 6:00 p. m. Sede Miraflores">
+              <div class="medico-cabecera">
+                <div>
+                  <h3>Dr. Sebastián Torres</h3>
+                  <p class="medico-esp">Medicina General · <strong>S/ 55</strong></p>
+                </div>
+                <span class="aviso-reloj-rojo">⏰ Quedan 2 horarios</span>
+              </div>
+              <p class="medico-meta">🕒 Hoy, 6:00 p. m. · 🏥 Sede Miraflores</p>
+              <p class="recordatorio-texto">🔔 Te recordamos 1 día antes</p>
+              <div class="acciones-tarjeta">
+                <button type="button" class="btn-borde-azul btn-guardar-joven" data-guardado="false">
+                  🔖 Guardar
+                </button>
+                <button type="button" class="btn-rojo-accion btn-reservar-joven" data-medico="Dr. Sebastián Torres">
+                  📅 Reservar
+                </button>
+              </div>
+            </article>
+
+            <article
+              class="tarjeta-medico"
+              data-hoy="false"
+              data-cerca="true"
+              data-seguro="false"
+              data-texto="Dra. Valeria Quispe Odontología Mañana 10:00 a. m. Sede San Miguel">
+              <div class="medico-cabecera">
+                <div>
+                  <h3>Dra. Valeria Quispe</h3>
+                  <p class="medico-esp">Odontología · <strong>S/ 65</strong></p>
+                </div>
+                <span class="aviso-reloj-rojo">⏰ Quedan 2 horarios</span>
+              </div>
+              <p class="medico-meta">🕒 Mañana, 10:00 a. m. · 🏥 Sede San Miguel</p>
+              <p class="recordatorio-texto">🔔 Te recordamos 1 día antes</p>
+              <div class="acciones-tarjeta">
+                <button type="button" class="btn-borde-azul btn-guardar-joven" data-guardado="false">
+                  🔖 Guardar
+                </button>
+                <button type="button" class="btn-rojo-accion btn-reservar-joven" data-medico="Dra. Valeria Quispe">
+                  📅 Reservar
+                </button>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Menú abajo con: Inicio, Buscar, Mis citas, Perfil -->
+        <nav class="menu-abajo-jovenes" aria-label="Menú inferior de Jóvenes">
+          <button type="button" class="item-menu-movil activo" data-accion="Inicio">
+            <span aria-hidden="true">🏠</span>
+            <span>Inicio</span>
+          </button>
+          <button type="button" class="item-menu-movil" data-accion="Buscar">
+            <span aria-hidden="true">🔎</span>
+            <span>Buscar</span>
+          </button>
+          <button type="button" class="item-menu-movil" data-accion="Mis citas">
+            <span aria-hidden="true">🗓️</span>
+            <span>Mis citas</span>
+          </button>
+          <button type="button" class="item-menu-movil" data-accion="Perfil">
+            <span aria-hidden="true">👤</span>
+            <span>Perfil</span>
+          </button>
+        </nav>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         PANTALLA 2 – PADRES (DISEÑO DE COMPUTADORA)
+         ===================================================================== -->
+    <section id="pantalla-padres" class="pantalla" aria-label="Pantalla para padres en computadora">
+      <div class="marco-escritorio">
+
+        <!-- Barra con "SaludYa" y menú a la derecha: Citas, Comparar, Familia -->
+        <div class="app-barra-azul barra-escritorio">
+          <span class="app-titulo">🩺 SaludYa</span>
+          <nav class="menu-derecha-padres" aria-label="Menú superior de Padres">
+            <button type="button" class="btn-menu-top" data-secc-padres="Citas">🗓️ Citas</button>
+            <button type="button" class="btn-menu-top activo" data-secc-padres="Comparar">📊 Comparar</button>
+            <button type="button" class="btn-menu-top" data-secc-padres="Familia">👨‍👩‍👧‍👦 Familia</button>
+          </nav>
+        </div>
+
+        <div class="escritorio-cuerpo">
+          <!-- Columna principal izquierda: IA + Comparar médicos -->
+          <div class="columna-principal-padres">
+
+            <!-- Caja IA: Sugerido (IA): Dr. C, más cerca y más barato -->
+            <article class="caja-ia" id="ia-padres" aria-live="polite">
+              <div class="ia-encabezado">
+                <strong class="ia-etiqueta" id="ia-titulo-padres">🤖 Sugerido (IA): Dr. C, más cerca y más barato</strong>
+                <span class="estado-ia">Sugerencia</span>
+              </div>
+              <p class="ia-texto" id="ia-texto-padres">
+                El Dr. C está a 10 minutos de casa, cuesta S/ 90 y tiene su orden lista. Nada se reserva sin que tú confirmes.
+              </p>
+
+              <div class="panel-auxiliar oculto" id="ia-motivo-padres">
+                <strong>¿Por qué sugerimos al Dr. C?</strong> Compara menor distancia a tu domicilio, tarifa más baja que el Dr. B (S/ 120) y requisito completo.
+              </div>
+
+              <div class="ia-botones">
+                <button type="button" class="btn-borde-azul" id="btn-porque-padres">❓ ¿Por qué?</button>
+                <button type="button" class="btn-borde-azul" id="btn-elegir-otro-padres">🔀 Elegir otro</button>
+              </div>
+            </article>
+
+            <!-- Título "Comparar médicos" y tabla con 3 médicos (Dr. A, Dr. B, Dr. C) -->
+            <h2 class="titulo-seccion-azul">Comparar médicos</h2>
+
+            <div class="tabla-responsiva">
+              <table class="tabla-comparar">
+                <thead>
+                  <tr>
+                    <th>Criterio</th>
+                    <th>Dr. A (Pediatría)</th>
+                    <th>Dr. B (Traumatología)</th>
+                    <th>Dr. C (Medicina Familiar)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Precio</strong></td>
+                    <td><strong>S/ 80</strong></td>
+                    <td><strong>S/ 120</strong></td>
+                    <td><strong>S/ 90</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Horario</strong></td>
+                    <td>Sáb 9:30 a. m.</td>
+                    <td>Sáb 11:00 a. m.</td>
+                    <td>Sáb 10:00 a. m.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Sede</strong></td>
+                    <td>Sede San Borja</td>
+                    <td>Sede San Isidro</td>
+                    <td>Sede San Borja (cerca)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Requisito</strong></td>
+                    <td><span class="requisito-ok">✅ Listo</span></td>
+                    <td><span class="aviso-rojo-texto">⚠️ Falta orden médica</span></td>
+                    <td><span class="requisito-ok">✅ Listo</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Acción</strong></td>
+                    <td>
+                      <button
+                        type="button"
+                        class="btn-rojo-accion btn-reservar-padre"
+                        data-medico="Dr. A"
+                        data-precio="S/ 80">
+                        📅 Reservar
+                      </button>
+                    </td>
+                    <td>
+                      <div class="bloque-bloqueado-fila">
+                        <button type="button" class="btn-rojo-accion" disabled aria-disabled="true">
+                          🔒 Reservar
+                        </button>
+                        <span class="aviso-rojo-texto">⛔ Falta orden médica</span>
+                      </div>
+                    </td>
+                    <td>
+                      <button
+                        type="button"
+                        class="btn-rojo-accion btn-reservar-padre"
+                        data-medico="Dr. C"
+                        data-precio="S/ 90">
+                        📅 Reservar
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Confirmación explícita antes de agendar (nada se reserva sin confirmar) -->
+            <div class="panel-confirmacion-padre oculto" id="panel-confirmacion-padre" role="region" aria-label="Confirmar reserva">
+              <p id="texto-confirmacion-padre">
+                ¿Confirmas reservar con el <strong>Dr. C</strong> por <strong>S/ 90</strong>?
+              </p>
+              <div class="fila-confirmacion-padre">
+                <label for="select-integrante-padre" class="sr-only">Elegir integrante</label>
+                <select id="select-integrante-padre">
+                  <option value="Lucía">Para: Lucía</option>
+                  <option value="Mamá">Para: Mamá</option>
+                </select>
+                <button type="button" class="btn-rojo-accion" id="btn-confirmar-reserva-padre">
+                  ✅ Sí, confirmar cita
+                </button>
+                <button type="button" class="btn-borde-azul" id="btn-cancelar-reserva-padre">
+                  ❌ Cancelar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel lateral "Mi familia" -->
+          <aside class="panel-mi-familia" aria-label="Mi familia">
+            <h2>👨‍👩‍👧‍👦 Mi familia</h2>
+            <ul class="lista-familia" id="lista-familia">
+              <li class="item-familia">
+                <span><strong>Lucía</strong> · Pediatría</span>
+                <span class="estado-confirmada">✅ Confirmada</span>
+              </li>
+              <li class="item-familia">
+                <span><strong>Mamá</strong> · Cardiología</span>
+                <span class="estado-pendiente">⏳ Pendiente</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         PANTALLA 3 – MAYORES (DISEÑO DE CELULAR, TODO GRANDE)
+         ===================================================================== -->
+    <section id="pantalla-mayores" class="pantalla" aria-label="Pantalla accesible para adultos mayores">
+      <div class="marco-celular marco-mayores" id="marco-mayores">
+
+        <!-- Barra superior con "SaludYa" y botones A+, Contraste, Escuchar -->
+        <div class="app-barra-azul barra-mayores">
+          <span class="app-titulo">🩺 SaludYa</span>
+          <div class="controles-vision" role="group" aria-label="Opciones de lectura">
+            <button type="button" class="btn-vision" id="btn-letra-grande" aria-pressed="false">
+              🔤 A+
+            </button>
+            <button type="button" class="btn-vision" id="btn-contraste" aria-pressed="false">
+              🌓 Contraste
+            </button>
+            <button type="button" class="btn-vision" id="btn-escuchar">
+              🔊 Escuchar
+            </button>
+          </div>
+        </div>
+
+        <div class="celular-cuerpo cuerpo-mayores">
+
+          <!-- Aviso grande con check -->
+          <div class="aviso-check-mayor" id="aviso-cita-mayor" role="status">
+            <div class="check-grande" aria-hidden="true">✅</div>
+            <div>
+              <p class="texto-check-mayor" id="texto-cita-mayor">
+                Cita confirmada · Lunes 10 a. m. · Dr. Paredes · Te avisamos un día antes
+              </p>
+            </div>
+          </div>
+
+          <!-- Línea "Copago: S/ 20" con botón "¿Qué significa?" -->
+          <div class="fila-copago">
+            <span class="texto-copago">💳 Copago: <strong>S/ 20</strong></span>
+            <button type="button" class="btn-borde-azul" id="btn-que-significa">
+              ❓ ¿Qué significa?
+            </button>
+          </div>
+          <p class="explicacion-copago oculto" id="explicacion-copago">
+            <strong>Copago</strong> es solo lo poco que tú pagas de tu bolsillo (<strong>S/ 20</strong>); tu seguro cubre el resto de la consulta.
+          </p>
+
+          <!-- Botón grande de micrófono "Pedir cita hablando (IA)" -->
+          <button type="button" class="btn-rojo-accion btn-microfono-grande" id="btn-microfono-ia">
+            🎤 Pedir cita hablando (IA)
+          </button>
+
+          <!-- Asistente por voz simulado con "¿Reservo cardiología el lunes a las 9? Sí / No" y botón "Escribir" -->
+          <article class="caja-voz-mayor" id="caja-voz-mayor" aria-live="polite">
+            <div class="voz-cabecera">
+              <strong>🗣️ Asistente por voz</strong>
+              <button type="button" class="btn-borde-azul" id="btn-escribir-mayor">
+                ⌨️ Escribir
+              </button>
+            </div>
+
+            <p class="voz-pregunta" id="voz-pregunta-mayor">
+              ¿Reservo cardiología el lunes a las 9?
+            </p>
+
+            <div class="fila-escribir-mayor oculto" id="fila-escribir-mayor">
+              <label for="input-voz-mayor" class="sr-only">Escribe lo que deseas pedir</label>
+              <input type="text" id="input-voz-mayor" placeholder="Ej.: cardiología el lunes a las 9" />
+              <button type="button" class="btn-azul-pequeno" id="btn-enviar-voz-mayor">
+                💬 Listo
+              </button>
+            </div>
+
+            <div class="botones-si-no">
+              <button type="button" class="btn-rojo-accion btn-si-no" id="btn-voz-si">
+                👍 Sí
+              </button>
+              <button type="button" class="btn-borde-azul btn-si-no" id="btn-voz-no">
+                👎 No
+              </button>
+            </div>
+          </article>
+
+          <!-- Botón "Crear cuenta" con registro en 3 pasos cortos (una pregunta por pantalla y datos autocompletados) -->
+          <button type="button" class="btn-borde-azul btn-crear-cuenta" id="btn-abrir-registro">
+            📝 Crear cuenta
+          </button>
+
+          <div class="asistente-registro oculto" id="asistente-registro" role="region" aria-label="Registro en 3 pasos">
+            <div class="paso-encabezado">
+              <strong id="titulo-paso-registro">Paso 1 de 3: Tu nombre</strong>
+              <button type="button" class="btn-cerrar-paso" id="btn-cerrar-registro">✖️ Cerrar</button>
+            </div>
+
+            <!-- Paso 1 -->
+            <div class="paso-contenido" id="paso-1">
+              <label for="reg-nombre">Nombre completo:</label>
+              <input type="text" id="reg-nombre" value="Don Alberto Paredes" />
+              <button type="button" class="btn-rojo-accion btn-ancho" id="btn-siguiente-paso-1">
+                ➡️ Siguiente paso
+              </button>
+            </div>
+
+            <!-- Paso 2 -->
+            <div class="paso-contenido oculto" id="paso-2">
+              <label for="reg-telefono">Teléfono para avisarte:</label>
+              <input type="text" id="reg-telefono" value="987 654 321" />
+              <button type="button" class="btn-rojo-accion btn-ancho" id="btn-siguiente-paso-2">
+                ➡️ Siguiente paso
+              </button>
+            </div>
+
+            <!-- Paso 3 -->
+            <div class="paso-contenido oculto" id="paso-3">
+              <label for="reg-seguro">Tu seguro de salud:</label>
+              <input type="text" id="reg-seguro" value="EsSalud / Seguro Adulto Mayor" />
+              <button type="button" class="btn-rojo-accion btn-ancho" id="btn-finalizar-registro">
+                ✅ Terminar registro
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Menú con solo 3 botones grandes: Mis citas, Pedir cita, Ayuda -->
+        <nav class="menu-tres-mayores" aria-label="Menú principal de Mayores">
+          <button type="button" class="btn-grande-mayor activo" data-mayor-btn="Mis citas">
+            <span aria-hidden="true">🗓️</span>
+            <span>Mis citas</span>
+          </button>
+          <button type="button" class="btn-grande-mayor" data-mayor-btn="Pedir cita">
+            <span aria-hidden="true">🩺</span>
+            <span>Pedir cita</span>
+          </button>
+          <button type="button" class="btn-grande-mayor" data-mayor-btn="Ayuda">
+            <span aria-hidden="true">📞</span>
+            <span>Ayuda</span>
+          </button>
+        </nav>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MENSAJE DE CONFIRMACIÓN VISIBLE EN CADA ACCIÓN -->
+  <div class="aviso-confirmacion oculto" id="aviso-confirmacion" role="status" aria-live="polite">
+    <span aria-hidden="true">✅</span>
+    <span id="texto-confirmacion">Cita reservada</span>
+    <button type="button" id="btn-cerrar-aviso">✖️ Cerrar</button>
+  </div>
+
+  <!-- Enlace local a app.js -->
+  <script src="app.js"></script>
+</body>
+</html>
